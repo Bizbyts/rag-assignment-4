@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UOL RAG Chatbot</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #172b4d;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 14px 22px;
+            background: #174ea6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #103b80;
+        }
+
+        button:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+
+        #loading {
+            display: none;
+            margin-top: 20px;
+            color: #174ea6;
+            text-align: center;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #f7f9fc;
+            border-radius: 8px;
+        }
+
+        .result h3 {
+            color: #172b4d;
+            margin-bottom: 12px;
+        }
+
+        #answer {
+            color: #333;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        #sources {
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .error {
+            color: #c62828;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 550px) {
+            .input-area {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>UOL RAG Chatbot</h1>
+
+        <p class="subtitle">
+            Ask questions from university documents
+        </p>
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="question"
+                placeholder="Enter your question..."
+            >
+
+            <button id="askButton" onclick="askQuestion()">
+                Ask
+            </button>
+
+        </div>
+
+        <p id="loading">Searching documents and generating answer...</p>
+
+        <p id="error" class="error"></p>
+
+        <div class="result" id="result">
+
+            <h3>Answer</h3>
+
+            <div id="answer"></div>
+
+            <h3 style="margin-top: 20px;">Sources</h3>
+
+            <div id="sources"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function askQuestion() {
+
+            const questionInput = document.getElementById("question");
+            const askButton = document.getElementById("askButton");
+            const loading = document.getElementById("loading");
+            const result = document.getElementById("result");
+            const error = document.getElementById("error");
+
+            const question = questionInput.value.trim();
+
+            result.style.display = "none";
+            error.textContent = "";
+
+            if (!question) {
+                error.textContent = "Please enter a question.";
+                return;
+            }
+
+            loading.style.display = "block";
+            askButton.disabled = true;
+            askButton.textContent = "Please wait...";
+
+            try {
+
+                const response = await fetch("/ask", {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        question: question
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Request failed.");
+                }
+
+                document.getElementById("answer").textContent =
+                    data.answer;
+
+                document.getElementById("sources").textContent =
+                    data.sources.join(", ");
+
+                result.style.display = "block";
+
+            } catch (err) {
+
+                error.textContent = err.message;
+
+            } finally {
+
+                loading.style.display = "none";
+                askButton.disabled = false;
+                askButton.textContent = "Ask";
+
+            }
+        }
+
+        document.getElementById("question").addEventListener(
+            "keydown",
+            function(event) {
+                if (event.key === "Enter") {
+                    askQuestion();
+                }
+            }
+        );
+
+    </script>
+
+</body>
+</html>

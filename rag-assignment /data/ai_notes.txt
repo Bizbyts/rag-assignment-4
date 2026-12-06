@@ -1,0 +1,19 @@
+Artificial Intelligence Course Notes
+
+Artificial Intelligence, commonly called AI, is a field of computer science concerned with creating systems that perform tasks that normally require human intelligence. Examples of such tasks include understanding language, recognizing images, solving problems, making predictions, and supporting decisions.
+
+Machine learning is a subfield of artificial intelligence. It allows a computer system to learn patterns from data and use those patterns to make predictions or decisions. In traditional programming, a developer writes explicit rules. In machine learning, an algorithm learns relationships from examples during a training process.
+
+There are several common types of machine learning. Supervised learning uses labeled examples, where each training example includes an input and a known answer. Classification predicts a category, such as whether an email is spam. Regression predicts a numerical value, such as a house price.
+
+Unsupervised learning works with data that does not have supplied labels. A clustering algorithm can group similar data points. For example, a business may use clustering to identify groups of customers with similar purchasing behavior.
+
+Reinforcement learning involves an agent that interacts with an environment. The agent takes actions and receives rewards or penalties. Over time, it learns a policy intended to increase the total reward. It is used in areas such as robotics, game-playing, and control systems.
+
+Natural Language Processing, or NLP, focuses on enabling computers to work with human language. NLP tasks include text classification, translation, summarization, question answering, and sentiment analysis. Computer vision is another AI area that enables systems to analyze images and videos.
+
+An embedding is a numerical representation of data, such as a sentence or paragraph. Text embeddings represent semantic meaning as vectors. Texts with related meanings can have vectors that are close to one another in vector space.
+
+A vector database stores and searches vector representations. In a Retrieval-Augmented Generation system, or RAG system, documents are divided into smaller chunks and converted into embeddings. The embeddings are stored in a vector database. When a user asks a question, the question is also converted into an embedding. Similarity search retrieves relevant document chunks that can be supplied to a language model.
+
+Cosine similarity is a common measure for comparing vectors based on the angle between them. A vector search system can use cosine similarity to identify text chunks that are semantically related to a question. The quality of retrieval depends on the source documents, chunking strategy, embedding model, and search configuration.
